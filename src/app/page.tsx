@@ -90,9 +90,11 @@ export default async function Home() {
     <div className="min-h-screen bg-canvas">
       <header className="sticky top-0 z-30 border-b border-line bg-surface/85 backdrop-blur">
         <div className="mx-auto flex h-14 w-full max-w-[1120px] items-center gap-3 px-4 md:px-8">
-          <Link href="/" className="flex items-center gap-2.5">
+          <Link href="/" className="flex shrink-0 items-center gap-2.5">
             <Logo size={24} />
-            <span className="text-[14px] font-semibold tracking-[-0.01em] text-ink">Relay Care</span>
+            <span className="whitespace-nowrap text-[14px] font-semibold tracking-[-0.01em] text-ink">
+              Relay Care
+            </span>
             <span className="hidden rounded border border-line px-1.5 py-[1px] text-[10px] font-medium uppercase tracking-[0.08em] text-faint sm:inline">
               Telehealth
             </span>
@@ -119,18 +121,19 @@ export default async function Home() {
             </a>
           </nav>
 
-          <div className="ml-auto flex items-center gap-2">
+          <div className="ml-auto flex shrink-0 items-center gap-2">
             <Link
               href="/login"
-              className="inline-flex h-9 items-center rounded-md px-3 text-[13px] font-medium text-muted transition-colors hover:bg-[#f2f2f4] hover:text-ink"
+              className="hidden h-9 items-center rounded-md px-3 text-[13px] font-medium text-muted transition-colors hover:bg-[#f2f2f4] hover:text-ink sm:inline-flex"
             >
               Sign in
             </Link>
             <Link
               href="/login"
-              className="inline-flex h-9 items-center gap-1.5 rounded-md bg-[#17171a] px-3.5 text-[13px] font-medium text-white transition-colors hover:bg-[#2b2b31]"
+              className="inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md bg-[#17171a] px-3 text-[13px] font-medium text-white transition-colors hover:bg-[#2b2b31] sm:px-3.5"
             >
-              Open the desk
+              <span className="sm:hidden">Open desk</span>
+              <span className="hidden sm:inline">Open the desk</span>
               <IconChevronRight size={14} />
             </Link>
           </div>
@@ -148,55 +151,55 @@ export default async function Home() {
             }}
             aria-hidden="true"
           />
-          <div className="relative mx-auto grid w-full max-w-[1120px] gap-12 px-4 py-16 md:px-8 md:py-24 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,0.98fr)] lg:items-center">
-            <div>
+          <div className="relative mx-auto grid w-full max-w-[1120px] grid-cols-1 gap-12 px-4 py-12 sm:py-16 md:px-8 md:py-24 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,0.98fr)] lg:items-center">
+            <div className="min-w-0">
               <span className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.1em] text-accent">
                 <span className="h-px w-4 bg-current" />
                 Online consultation desk
               </span>
-              <h1 className="mt-4 text-[38px] font-semibold leading-[1.05] tracking-[-0.035em] text-ink sm:text-[48px] lg:text-[56px]">
+              <h1 className="mt-4 break-words text-[32px] font-semibold leading-[1.06] tracking-[-0.035em] text-ink min-[400px]:text-[38px] sm:text-[46px] lg:text-[56px]">
                 Online medical consultations,
                 <span className="block text-[#4338ca]">organized.</span>
               </h1>
-              <p className="mt-5 max-w-[46ch] text-[15.5px] leading-7 text-muted">
+              <p className="mt-4 max-w-[46ch] text-[14.5px] leading-6 text-muted sm:mt-5 sm:text-[15.5px] sm:leading-7">
                 Relay Care brings symptom intake, doctor advice, live threads and video visits into one
                 calm clinic desk. Doctors see every case in order; patients always know what happens next.
               </p>
 
-              <div className="mt-8 flex flex-wrap items-center gap-2.5">
+              <div className="mt-7 flex flex-col items-stretch gap-2.5 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center">
                 <Link
                   href="/login"
-                  className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-[#4338ca] px-5 text-[14px] font-semibold text-white shadow-[0_10px_24px_-12px_rgba(67,56,202,0.85)] transition-colors hover:bg-[#3730a3]"
+                  className="inline-flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-[#4338ca] px-5 text-[14px] font-semibold text-white shadow-[0_10px_24px_-12px_rgba(67,56,202,0.85)] transition-colors hover:bg-[#3730a3]"
                 >
                   Open the clinic desk
                   <IconChevronRight size={15} />
                 </Link>
                 <a
                   href="#demo"
-                  className="inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-line bg-surface px-5 text-[14px] font-medium text-ink transition-colors hover:bg-[#fafafa]"
+                  className="inline-flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-line bg-surface px-5 text-[14px] font-medium text-ink transition-colors hover:bg-[#fafafa]"
                 >
                   Try a demo account
                 </a>
               </div>
 
-              <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2.5 text-[12.5px] text-muted">
-                <li className="flex items-center gap-2">
-                  <IconLock size={14} className="text-[#0f766e]" />
+              <ul className="mt-7 flex flex-wrap gap-x-5 gap-y-2.5 text-[12.5px] text-muted sm:mt-8 sm:gap-x-6">
+                <li className="flex items-center gap-2 whitespace-nowrap">
+                  <IconLock size={14} className="shrink-0 text-[#0f766e]" />
                   Role-aware access
                 </li>
-                <li className="flex items-center gap-2">
-                  <IconClock size={14} className="text-[#0f766e]" />
+                <li className="flex items-center gap-2 whitespace-nowrap">
+                  <IconClock size={14} className="shrink-0 text-[#0f766e]" />
                   Live without reloads
                 </li>
-                <li className="flex items-center gap-2">
-                  <IconVideo size={14} className="text-[#0f766e]" />
+                <li className="flex items-center gap-2 whitespace-nowrap">
+                  <IconVideo size={14} className="shrink-0 text-[#0f766e]" />
                   Video appointments
                 </li>
               </ul>
             </div>
 
             {/* Product preview */}
-            <div className="relative">
+            <div className="relative min-w-0">
               <div className="rounded-[16px] border border-[#26262b] bg-[#111114] p-3 shadow-[0_34px_80px_-40px_rgba(17,17,20,0.65)]">
                 <div className="flex items-center gap-1.5 px-1.5 pb-3 pt-1">
                   <span className="size-2 rounded-full bg-white/15" />
@@ -307,7 +310,7 @@ export default async function Home() {
               </p>
             </div>
 
-            <div className="mt-10 grid gap-px overflow-hidden rounded-[14px] border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-10 grid grid-cols-1 gap-px overflow-hidden rounded-[14px] border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
               {features.map((feature) => (
                 <article key={feature.title} className="bg-surface p-6">
                   <span className="flex size-9 items-center justify-center rounded-lg border border-line bg-canvas text-accent">
@@ -326,8 +329,8 @@ export default async function Home() {
         {/* How it works */}
         <section id="how" className="scroll-mt-16 border-b border-line">
           <div className="mx-auto w-full max-w-[1120px] px-4 py-16 md:px-8 md:py-20">
-            <div className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
-              <div>
+            <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
+              <div className="min-w-0">
                 <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#0f766e]">
                   How it works
                 </span>
@@ -372,8 +375,8 @@ export default async function Home() {
         {/* Demo accounts */}
         <section id="demo" className="scroll-mt-16 bg-surface">
           <div className="mx-auto w-full max-w-[1120px] px-4 py-16 md:px-8 md:py-20">
-            <div className="grid gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-start">
-              <div>
+            <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-start">
+              <div className="min-w-0">
                 <span className="inline-flex items-center gap-2 rounded-full border border-line bg-canvas px-2.5 py-1 text-[11px] font-medium text-muted">
                   <IconTicket size={13} />
                   Demo workspace
@@ -412,14 +415,14 @@ export default async function Home() {
                 </div>
               </div>
 
-              <div className="rounded-[14px] border border-line bg-canvas p-3 sm:p-4">
+              <div className="min-w-0 rounded-[14px] border border-line bg-canvas p-3 sm:p-4">
                 <div className="mb-3 flex items-center justify-between px-1">
                   <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-faint">
                     One-click sign in
                   </p>
                   <span className="text-[11px] text-faint">No password needed</span>
                 </div>
-                <div className="grid gap-1.5 sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
                   {demoAccounts.map((account) => (
                     <DemoAccount
                       key={account.id}
