@@ -228,7 +228,7 @@ function pickAgent(): string | null {
                 WHERE t.agent_id = u.id AND t.status != 'CLOSED') AS load
          FROM users u
         WHERE u.role = 'AGENT'
-        ORDER BY load ASC, u.created_at ASC
+        ORDER BY load ASC, u.created_at ASC, u.name ASC
         LIMIT 1`,
     )
     .get() as { id: string } | undefined;
@@ -389,6 +389,8 @@ export function assignTicket(input: { ticketId: string; actorId: string; agentId
     .prepare("SELECT id, name, role FROM users WHERE id = ?")
     .get(input.agentId) as { id: string; name: string; role: string } | undefined;
   if (!agent || agent.role !== "AGENT") throw new Error("Pick an agent to assign.");
+  const ticket = db.prepare("SELECT id FROM tickets WHERE id = ?").get(input.ticketId);
+  if (!ticket) throw new Error("Ticket not found.");
 
   tx(() => {
     db.prepare("UPDATE tickets SET agent_id = ?, updated_at = ? WHERE id = ?").run(

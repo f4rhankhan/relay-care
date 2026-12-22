@@ -333,7 +333,7 @@ function seed(conn: Database.Database): void {
   );
 
   conn.transaction(() => {
-    for (const user of USERS) {
+    USERS.forEach((user, index) => {
       const userId = crypto.randomUUID();
       userIds.set(user.key, userId);
       insertUser.run({
@@ -345,16 +345,26 @@ function seed(conn: Database.Database): void {
         company: user.company,
         initials: user.initials,
         color: user.color,
-        created_at: nowMs - 120 * DAY,
+        // Distinct join dates keep agent seniority deterministic (oldest first).
+        created_at: nowMs - (120 - index) * DAY,
       });
-    }
+    });
 
     for (const seed of TICKETS) {
       const ticketId = crypto.randomUUID();
       const createdAt = nowMs - seed.createdAgo;
       const last = seed.messages[seed.messages.length - 1];
-      const updatedAt = createdAt + last.after;
-      const firstAgentReply = seed.messages.find((m) => m.author === "dana" || m.author === "marcus");
+      const lastMessageAt = createdAt + last.after;
+      const closedAt = seed.status === "CLOSED" ? lastMessageAt + 30 * MIN : null;
+      const lastActivityAt = Math.max(
+        lastMessageAt,
+        closedAt ?? 0,
+        createdAt + MIN,
+        seed.appointment ? createdAt + 10 * MIN : 0,
+      );
+      const firstAgentReply = seed.messages.find(
+        (m) => (m.author === "dana" || m.author === "marcus") && (m.kind ?? "reply") === "reply",
+      );
       const firstResponseAt = firstAgentReply ? createdAt + firstAgentReply.after : null;
 
       insertTicket.run({
@@ -370,9 +380,9 @@ function seed(conn: Database.Database): void {
         customer_id: userIds.get(seed.customer),
         agent_id: userIds.get(seed.agent),
         created_at: createdAt,
-        updated_at: updatedAt,
+        updated_at: lastActivityAt,
         first_response_at: firstResponseAt,
-        closed_at: seed.status === "CLOSED" ? updatedAt : null,
+        closed_at: closedAt,
       });
 
       insertEvent.run({
@@ -434,7 +444,7 @@ function seed(conn: Database.Database): void {
           actor_id: userIds.get(seed.agent),
           type: "status",
           detail: "Open to Pending",
-          created_at: updatedAt,
+          created_at: lastActivityAt,
         });
       }
 
@@ -445,7 +455,7 @@ function seed(conn: Database.Database): void {
           actor_id: userIds.get(seed.agent),
           type: "status",
           detail: "Closed",
-          created_at: updatedAt + 30 * MIN,
+          created_at: closedAt ?? lastActivityAt,
         });
       }
     }

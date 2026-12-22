@@ -103,8 +103,9 @@ function connect(): Database.Database {
   const file = process.env.RELAY_DB ?? path.join(defaultDir, "relay.db");
   fs.mkdirSync(path.dirname(file), { recursive: true });
   const conn = new Database(file);
-  conn.pragma("journal_mode = WAL");
   conn.pragma("busy_timeout = 5000");
+  conn.pragma("journal_mode = WAL");
+  conn.pragma("synchronous = NORMAL");
   conn.pragma("foreign_keys = ON");
   conn.exec(SCHEMA);
   ensureTicketColumns(conn);

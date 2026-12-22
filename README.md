@@ -40,7 +40,9 @@ All accounts use the password `demo1234`. The sign-in screen also has one-click 
 
 ## How it works
 
-**Ticket state machine.** `src/lib/tickets.ts` holds the only place where a status may change. Open goes to Pending or Closed, Pending goes to Open or Closed, Closed goes to Open. An agent reply moves an open ticket to Pending (waiting on the customer). A customer reply moves it back to Open. A reply on a closed ticket reopens it. Every accepted change writes an event row, which feeds the activity rail.
+**Ticket state machine.** `src/lib/tickets.ts` holds the only place where a status may change. Open goes to Pending or Closed, Pending goes to Open or Closed, Closed goes to Open. An agent reply moves an open ticket to Pending (waiting on the customer). A customer reply on a Pending or Closed ticket reopens it. Every accepted change writes an event row, which feeds the activity rail.
+
+**Landing page.** `/` is a public landing page for signed-out visitors with a product tour, the workflow, and one-click demo sign-in. Signed-in users are redirected to their home (`/inbox` for agents, `/tickets` for customers).
 
 **Automatic assignment.** A new ticket goes to the agent with the fewest open tickets, then to the oldest agent on a tie. It runs in one SQL statement.
 

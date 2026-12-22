@@ -152,6 +152,8 @@ export async function signInAs(userId: string): Promise<{ user: User } | { error
 async function startSession(userId: string): Promise<void> {
   const token = id();
   const createdAt = now();
+  // Expired sessions are never valid again, so clear them out on sign-in.
+  db.prepare("DELETE FROM sessions WHERE expires_at <= ?").run(createdAt);
   db.prepare(
     "INSERT INTO sessions (id, user_id, created_at, expires_at) VALUES (?, ?, ?, ?)",
   ).run(token, userId, createdAt, createdAt + SESSION_DAYS * 86_400_000);
