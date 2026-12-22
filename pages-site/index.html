@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Relay Care · Online Consultation &amp; Clinic Desk</title>
+    <meta
+      name="description"
+      content="Online medical consultations with symptom intake, doctor advice, and scheduled video appointments."
+    />
+    <meta name="theme-color" content="#111114" />
+    <style>
+      :root {
+        --ink: #18181b;
+        --muted: #52525b;
+        --faint: #8a8a94;
+        --line: #e7e7ea;
+        --surface: #ffffff;
+        --canvas: #f6f6f7;
+        --accent: #4338ca;
+        --accent-hover: #3730a3;
+        --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+          sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+      }
+
+      body {
+        font-family: var(--font);
+        color: var(--ink);
+        background: var(--canvas);
+        -webkit-font-smoothing: antialiased;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+
+      .wrap {
+        width: 100%;
+        max-width: 1040px;
+        margin: 0 auto;
+        padding: 28px 22px;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+      }
+
+      header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        font-size: 15px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        color: var(--ink);
+        text-decoration: none;
+      }
+
+      .tag {
+        margin-left: 2px;
+        border: 1px solid var(--line);
+        border-radius: 5px;
+        padding: 2px 7px;
+        font-size: 10px;
+        font-weight: 500;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--faint);
+        background: var(--surface);
+      }
+
+      main {
+        flex: 1;
+        display: grid;
+        gap: 28px;
+        align-items: center;
+        padding: 48px 0 40px;
+      }
+
+      @media (min-width: 860px) {
+        main {
+          grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+          gap: 56px;
+        }
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+
+      .eyebrow::before {
+        content: "";
+        width: 18px;
+        height: 1.5px;
+        background: currentColor;
+        border-radius: 2px;
+      }
+
+      h1 {
+        margin: 14px 0 0;
+        font-size: clamp(32px, 5vw, 48px);
+        line-height: 1.07;
+        letter-spacing: -0.03em;
+        font-weight: 650;
+      }
+
+      .lede {
+        margin: 16px 0 0;
+        max-width: 48ch;
+        font-size: 15.5px;
+        line-height: 1.65;
+        color: var(--muted);
+      }
+
+      .actions {
+        margin-top: 28px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        min-height: 44px;
+        padding: 0 20px;
+        border-radius: 9px;
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: -0.005em;
+        text-decoration: none;
+        transition:
+          background-color 0.15s ease,
+          transform 0.15s ease,
+          box-shadow 0.15s ease;
+      }
+
+      .btn-primary {
+        color: #fff;
+        background: var(--accent);
+        box-shadow: 0 8px 22px -10px rgba(67, 56, 202, 0.75);
+      }
+
+      .btn-primary:hover {
+        background: var(--accent-hover);
+        transform: translateY(-1px);
+      }
+
+      .btn-primary:focus-visible,
+      .btn-ghost:focus-visible,
+      .brand:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+      }
+
+      .btn-ghost {
+        color: var(--ink);
+        background: var(--surface);
+        border: 1px solid var(--line);
+      }
+
+      .btn-ghost:hover {
+        background: #fafafa;
+      }
+
+      .url {
+        margin-top: 14px;
+        font-size: 12.5px;
+        color: var(--faint);
+        word-break: break-all;
+      }
+
+      .url code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .panel {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 24px;
+        box-shadow: 0 24px 60px -36px rgba(24, 24, 27, 0.35);
+      }
+
+      .panel h2 {
+        margin: 0;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: -0.005em;
+      }
+
+      .panel p {
+        margin: 6px 0 0;
+        font-size: 12.5px;
+        line-height: 1.6;
+        color: var(--muted);
+      }
+
+      .features {
+        list-style: none;
+        margin: 18px 0 0;
+        padding: 0;
+        display: grid;
+        gap: 14px;
+      }
+
+      .features li {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+      }
+
+      .dot {
+        margin-top: 3px;
+        width: 26px;
+        height: 26px;
+        flex: none;
+        display: grid;
+        place-items: center;
+        border-radius: 7px;
+        background: #eef0ff;
+        color: var(--accent);
+      }
+
+      .features strong {
+        display: block;
+        font-size: 13px;
+        font-weight: 600;
+      }
+
+      .features span {
+        display: block;
+        margin-top: 2px;
+        font-size: 12.5px;
+        line-height: 1.55;
+        color: var(--muted);
+      }
+
+      .demo {
+        margin-top: 20px;
+        padding-top: 18px;
+        border-top: 1px solid var(--line);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 16px;
+        align-items: baseline;
+        font-size: 12.5px;
+        color: var(--muted);
+      }
+
+      .demo code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 12px;
+        background: var(--canvas);
+        border: 1px solid var(--line);
+        border-radius: 5px;
+        padding: 2px 7px;
+        color: var(--ink);
+      }
+
+      footer {
+        border-top: 1px solid var(--line);
+        padding-top: 18px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 18px;
+        justify-content: space-between;
+        font-size: 11.5px;
+        color: var(--faint);
+      }
+
+      footer a {
+        color: var(--muted);
+        text-decoration: none;
+        border-bottom: 1px solid var(--line);
+      }
+
+      footer a:hover {
+        color: var(--ink);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <a class="brand" href="https://relay-care-zeta.vercel.app" aria-label="Relay Care">
+          <svg width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="#111114" />
+            <path
+              d="M9 20.5V11.5h7.2c2.9 0 4.8 1.8 4.8 4.4 0 1.9-1 3.3-2.6 4l2.9 4.6h-3.1l-2.4-4h-3.7v4H9Zm3.1-6.6v2.6h3.8c1.2 0 2-.7 2-1.8 0-1.1-.8-1.8-2-1.8h-3.8V13.9Z"
+              fill="#fff"
+            />
+            <circle cx="23.2" cy="10.6" r="2.2" fill="#818cf8" />
+          </svg>
+          <span>Relay Care</span>
+          <span class="tag">Telehealth</span>
+        </a>
+      </header>
+
+      <main>
+        <section>
+          <span class="eyebrow">Online consultation desk</span>
+          <h1>Online medical consultations, organized.</h1>
+          <p class="lede">
+            Patients share symptoms and conditions, doctors deliver advice, and video appointments
+            stay on schedule. Relay Care is a live Next.js app with a shared inbox, automatic doctor
+            assignment, and real-time threads.
+          </p>
+
+          <div class="actions">
+            <a class="btn btn-primary" href="https://relay-care-zeta.vercel.app">
+              Open the live app
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path
+                  d="M3 8h9m0 0L8.5 4.5M12 8 8.5 11.5"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </a>
+            <a class="btn btn-ghost" href="https://github.com/f4rhankhan/relay-care">
+              View source (private repo)
+            </a>
+          </div>
+          <p class="url">
+            Live app: <code>https://relay-care-zeta.vercel.app</code>
+          </p>
+        </section>
+
+        <section class="panel" aria-label="What is inside">
+          <h2>What is inside</h2>
+          <p>This GitHub Pages site is only a static front door. The application itself runs on Vercel.</p>
+          <ul class="features">
+            <li>
+              <span class="dot" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 16 16" fill="none">
+                  <path
+                    d="M2.5 4.5h11v7h-11zM5 8h6M5 10.2h3.5"
+                    stroke="currentColor"
+                    stroke-width="1.4"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </span>
+              <div>
+                <strong>Symptom &amp; condition intake</strong>
+                <span>Patients submit structured symptoms, onset, and urgency in seconds.</span>
+              </div>
+            </li>
+            <li>
+              <span class="dot" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 16 16" fill="none">
+                  <path
+                    d="M8 13s4.2-2.6 4.2-6A4.2 4.2 0 0 0 8 2.8 4.2 4.2 0 0 0 3.8 7c0 3.4 4.2 6 4.2 6Z"
+                    stroke="currentColor"
+                    stroke-width="1.4"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </span>
+              <div>
+                <strong>Doctor advice &amp; care plans</strong>
+                <span>Doctors review cases, write clear advice, and chat live with patients.</span>
+              </div>
+            </li>
+            <li>
+              <span class="dot" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 16 16" fill="none">
+                  <path
+                    d="M3 4.5h10v9H3zM3 7h10M5.6 2.8v2.6M10.4 2.8v2.6"
+                    stroke="currentColor"
+                    stroke-width="1.4"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </span>
+              <div>
+                <strong>Calendar &amp; video consultations</strong>
+                <span>Scheduled online appointments with one-click Meet links to join on time.</span>
+              </div>
+            </li>
+          </ul>
+          <div class="demo">
+            <span>Demo accounts use the password <code>demo1234</code>.</span>
+            <span>Sign in with one click from the login screen.</span>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <span>Relay Care · Next.js 16 · SQLite · Tailwind CSS 4</span>
+        <span>
+          <a href="https://relay-care-zeta.vercel.app/login">Sign in</a>
+        </span>
+      </footer>
+    </div>
+  </body>
+</html>
