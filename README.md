@@ -54,13 +54,14 @@ All accounts use the password `demo1234`. The sign-in screen also has one-click 
 
 ## Data model
 
-Five tables in `data/relay.db`:
+Six tables in `data/relay.db`:
 
 - `users` – customers and agents, with role, company, and avatar colour
 - `sessions` – session token, user, expiry
 - `tickets` – subject, status, priority, customer, agent, timestamps
 - `messages` – replies and internal notes
 - `events` – created, assigned, status changes, replies, notes
+- `appointments` – scheduled visit, Google Meet link, status, who booked it
 
 ## Scripts
 
@@ -84,3 +85,18 @@ Relay is a server-rendered app (server actions, an SSE route, and SQLite), so it
 On Vercel the project directory is read-only, so the app stores its database in the OS temp directory (`/tmp/relay-data/relay.db`) instead of `data/`. Set `RELAY_DB` to a file path to override this. That file is per-instance and is thrown away when an instance is recycled, so the demo data resets and edits are not shared across instances. For durable data or multi-instance live updates, point Relay at a hosted database and a shared pub/sub.
 
 `npm run build` seeds the database from several worker processes at once, so seeding takes SQLite's write lock (`BEGIN IMMEDIATE`) and re-checks for existing rows inside it.
+
+## Report artefacts
+
+The Software Design & Architecture semester report is written against this
+repository. Its supporting material lives here so a reviewer can check the
+report against the code:
+
+- `docs/adr/` - the eight architecture decision records referenced in Task 6
+- `docs/diagrams/` - the context, C4, sequence, state, ERD and deployment
+  drawings used in Task 7
+- `docs/atam/minutes.md` - the evaluation minutes behind Task 8
+- `tests/` - the load, stream latency, authorisation and Lighthouse scripts
+  used in Task 9, with how to run them
+
+Report: `Software Design & Architecture - Relay Care`, four members, semester 5.
